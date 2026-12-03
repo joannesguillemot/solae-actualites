@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil · UMR SOLAE</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bandeau"><div class="contenu">
+  <a class="marque" href="index.html">UMR SOLAE<small>Actualités de l'unité</small></a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="projets.html">Projets en montage</a>
+    <a href="publications.html">Publications</a>
+    <a href="arrivants.html">Nouveaux arrivants</a>
+  </nav>
+</div></header>
+<main class="contenu">
+<section class="hero">
+  <div>
+    <h1>Les actualités de l'UMR SOLAE</h1>
+    <p>Projets qui se montent, publications récentes, nouvelles têtes : un espace commun pour suivre
+    la vie de la nouvelle unité. Chacun·e peut contribuer ; tout est rassemblé dans un fichier Excel.</p>
+  </div>
+  <div class="boutons"><a class="bouton principal" href="data/SOLAE_actualites.xlsx" download>⬇ Télécharger l'Excel</a></div>
+</section>
+<section class="section-accueil">
+  <header><h2>Projets en montage</h2><a href="projets.html">Tout voir →</a></header>
+  <div id="dernier-projets" class="grille"><p class="vide">Chargement…</p></div>
+</section>
+<section class="section-accueil">
+  <header><h2>Publications scientifiques</h2><a href="publications.html">Tout voir →</a></header>
+  <div id="dernier-publications" class="grille"><p class="vide">Chargement…</p></div>
+</section>
+<section class="section-accueil">
+  <header><h2>Nouveaux arrivants</h2><a href="arrivants.html">Tout voir →</a></header>
+  <div id="dernier-arrivants" class="grille"><p class="vide">Chargement…</p></div>
+</section>
+<section class="contribuer">
+  <h2>Contribuer</h2>
+  <ol>
+    <li>Choisissez la rubrique et remplissez le formulaire (un compte GitHub gratuit suffit).</li>
+    <li>Un·e modérateur·ice relit et valide la contribution.</li>
+    <li>Elle apparaît sur le site et dans l'Excel automatiquement.</li>
+  </ol>
+  <div class="boutons">
+    <a class="bouton principal" data-formulaire="projet" href="#">+ Un projet</a>
+    <a class="bouton principal" data-formulaire="publication" href="#">+ Une publication</a>
+    <a class="bouton principal" data-formulaire="arrivant" href="#">+ Un·e arrivant·e</a>
+  </div>
+  <p data-contact-moderation></p>
+</section>
+</main>
+<footer><div class="contenu">
+  Toutes les informations du site sont téléchargeables dans
+  <a href="data/SOLAE_actualites.xlsx" download>le fichier Excel</a>
+  (un onglet par rubrique), mis à jour automatiquement à chaque nouvelle contribution.
+  <span data-contact-moderation></span>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

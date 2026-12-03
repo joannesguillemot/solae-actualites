@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications scientifiques · UMR SOLAE</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-rubrique="publications" data-label="publication">
+<header class="bandeau"><div class="contenu">
+  <a class="marque" href="index.html">UMR SOLAE<small>Actualités de l'unité</small></a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="projets.html">Projets en montage</a>
+    <a href="publications.html">Publications</a>
+    <a href="arrivants.html">Nouveaux arrivants</a>
+  </nav>
+</div></header>
+<main class="contenu">
+<div class="entete-page">
+  <div><h1>Publications scientifiques</h1><p>Les dernières publications des membres de l'unité : articles, ouvrages, rapports d'expertise, jeux de données.</p></div>
+  <div class="boutons">
+    <a class="bouton principal" data-formulaire="publication" href="#">+ Signaler une publication</a>
+    <a class="bouton" href="data/SOLAE_actualites.xlsx" download>⬇ Excel</a>
+  </div>
+</div>
+<div class="filtres" role="search">
+  <input id="recherche" type="search" placeholder="Rechercher un titre, un·e auteur·ice, une revue…" aria-label="Rechercher">
+  <select id="filtre" aria-label="Filtrer"><option value="">Tous</option></select>
+  <span id="compteur" aria-live="polite"></span>
+</div>
+<section id="liste" class="grille" aria-live="polite"><p class="vide">Chargement…</p></section>
+</main>
+<footer><div class="contenu">
+  Toutes les informations du site sont téléchargeables dans
+  <a href="data/SOLAE_actualites.xlsx" download>le fichier Excel</a>
+  (un onglet par rubrique), mis à jour automatiquement à chaque nouvelle contribution.
+  <span data-contact-moderation></span>
+</div></footer>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
