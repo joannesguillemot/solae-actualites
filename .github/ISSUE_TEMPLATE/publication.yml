@@ -1,0 +1,71 @@
+name: "Nouvelle publication"
+description: "Signaler une publication scientifique (article, ouvrage, rapport...)."
+title: "[Publication] "
+labels: ["publication", "à valider"]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci ! Votre contribution sera publiée sur le site et ajoutée à l'Excel dès qu'un·e modérateur·ice l'aura validée."
+  - type: input
+    id: titre
+    attributes:
+      label: "Titre"
+    validations:
+      required: true
+  - type: textarea
+    id: auteurs
+    attributes:
+      label: "Auteur·ices (séparé·es par ;)"
+    validations:
+      required: true
+  - type: input
+    id: revue
+    attributes:
+      label: "Revue / Éditeur"
+    validations:
+      required: true
+  - type: input
+    id: annee
+    attributes:
+      label: "Année"
+    validations:
+      required: true
+  - type: input
+    id: doi
+    attributes:
+      label: "DOI (ex. 10.1016/j.foreco.2026.000000)"
+    validations:
+      required: false
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Type"
+      options:
+        - "Article"
+        - "Preprint"
+        - "Chapitre d'ouvrage"
+        - "Ouvrage"
+        - "Rapport / Expertise"
+        - "Data paper / Jeu de données"
+        - "Article de vulgarisation"
+        - "Autre"
+    validations:
+      required: true
+  - type: input
+    id: equipe
+    attributes:
+      label: "Équipe(s) SOLAE"
+    validations:
+      required: true
+  - type: textarea
+    id: resume_court
+    attributes:
+      label: "Résumé en 2-3 phrases (grand public)"
+    validations:
+      required: false
+  - type: input
+    id: lien
+    attributes:
+      label: "Lien (HAL, site de l'éditeur...)"
+    validations:
+      required: false

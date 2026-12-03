@@ -1,0 +1,53 @@
+# Quand un·e modérateur·ice ajoute le label « validé » à une contribution,
+# la contribution est ajoutée au CSV, l'Excel est reconstruit et l'issue est fermée.
+name: Publier une contribution validée
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publication-donnees
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    if: github.event.label.name == 'validé'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install openpyxl
+
+      - name: Ajouter la contribution au CSV et reconstruire l'Excel
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: python scripts/issue_to_csv.py
+
+      - name: Enregistrer
+        env:
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "solae-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Contribution validée (#${NUMERO})"
+          git pull --rebase
+          git push
+
+      - name: Fermer l'issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          gh issue close "$NUMERO" --repo "$GITHUB_REPOSITORY" \
+            --comment "Merci ! La contribution est publiée sur le site et ajoutée à l'Excel."

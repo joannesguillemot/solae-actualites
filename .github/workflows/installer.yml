@@ -1,0 +1,22 @@
+# À lancer une seule fois après la création du dépôt (onglet Actions > Installer les labels > Run workflow).
+name: Installer les labels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          r="$GITHUB_REPOSITORY"
+          gh label create "projet"      --repo "$r" --color 2F5D3A --description "Projet en montage" --force
+          gh label create "publication" --repo "$r" --color 1F5FA8 --description "Publication scientifique" --force
+          gh label create "arrivant"    --repo "$r" --color C27C0E --description "Nouvel·le arrivant·e" --force
+          gh label create "à valider"   --repo "$r" --color EDEDED --description "En attente de modération" --force
+          gh label create "validé"      --repo "$r" --color 0E8A16 --description "Publier sur le site et dans l'Excel" --force

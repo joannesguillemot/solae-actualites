@@ -1,0 +1,94 @@
+name: "Nouveau projet en montage"
+description: "Signaler un projet en cours de montage ou déposé (ANR, Europe, région...)."
+title: "[Projet] "
+labels: ["projet", "à valider"]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci ! Votre contribution sera publiée sur le site et ajoutée à l'Excel dès qu'un·e modérateur·ice l'aura validée."
+  - type: input
+    id: titre
+    attributes:
+      label: "Titre du projet"
+    validations:
+      required: true
+  - type: input
+    id: acronyme
+    attributes:
+      label: "Acronyme"
+    validations:
+      required: false
+  - type: input
+    id: porteur
+    attributes:
+      label: "Porteur·se du projet"
+    validations:
+      required: true
+  - type: input
+    id: equipe
+    attributes:
+      label: "Équipe(s) SOLAE impliquée(s)"
+    validations:
+      required: true
+  - type: dropdown
+    id: financeur
+    attributes:
+      label: "Financeur"
+      options:
+        - "ANR"
+        - "Europe (Horizon Europe, LIFE...)"
+        - "PEPR / France 2030"
+        - "Région"
+        - "Ministère / Agence (OFB, ADEME...)"
+        - "Fondation / Privé"
+        - "Interne INRAE"
+        - "Autre"
+    validations:
+      required: true
+  - type: input
+    id: appel
+    attributes:
+      label: "Appel à projets"
+    validations:
+      required: false
+  - type: dropdown
+    id: statut
+    attributes:
+      label: "Statut"
+      options:
+        - "En montage"
+        - "Déposé"
+        - "Accepté"
+        - "Refusé"
+    validations:
+      required: true
+  - type: input
+    id: date_limite
+    attributes:
+      label: "Date limite de dépôt (AAAA-MM-JJ)"
+    validations:
+      required: false
+  - type: textarea
+    id: partenaires
+    attributes:
+      label: "Partenaires"
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description courte (3-5 lignes)"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: "Contact (email)"
+    validations:
+      required: true
+  - type: input
+    id: lien
+    attributes:
+      label: "Lien (site, appel...)"
+    validations:
+      required: false
