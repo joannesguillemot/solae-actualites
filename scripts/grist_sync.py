@@ -6,6 +6,8 @@ sur le site à la synchronisation suivante.
 Variables d'environnement (secrets du dépôt GitHub) :
   GRIST_API_KEY   clé d'API Grist (Profil → API)
   GRIST_DOC_ID    identifiant du document Grist (Paramètres du document → ID du document)
+                  ou, si chaque table est dans son propre document :
+                  GRIST_DOC_ID_PROJETS, GRIST_DOC_ID_PUBLICATIONS, GRIST_DOC_ID_ARRIVANTS
   GRIST_SERVER    facultatif, par défaut https://grist.numerique.gouv.fr
 """
 import csv
@@ -32,9 +34,13 @@ def norm(texte):
     return re.sub(r"[^a-z0-9]", "", texte.lower())
 
 
-def api(chemin):
+def doc_id(rubrique):
+    return os.environ.get(f"GRIST_DOC_ID_{rubrique.upper()}") or os.environ.get("GRIST_DOC_ID", "")
+
+
+def api(doc, chemin):
     req = urllib.request.Request(
-        f"{SERVEUR}/api/docs/{os.environ['GRIST_DOC_ID']}/{chemin}",
+        f"{SERVEUR}/api/docs/{doc}/{chemin}",
         headers={"Authorization": f"Bearer {os.environ['GRIST_API_KEY']}", "Accept": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -54,9 +60,9 @@ def en_texte(cle, valeur):
     return " ".join(str(valeur).split())
 
 
-def correspondance(table, champs):
+def correspondance(doc, table, champs):
     """Associe chaque champ du schéma à une colonne Grist, par libellé ou par identifiant."""
-    cols = api(f"tables/{table}/columns")["columns"]
+    cols = api(doc, f"tables/{table}/columns")["columns"]
     index = {}
     for c in cols:
         index.setdefault(norm(c["fields"].get("label", "")), c["id"])
@@ -85,11 +91,12 @@ def dates_connues(rubrique):
 def synchroniser(rubrique, r):
     table = r["table_grist"]
     champs = r["champs"]
-    cols = correspondance(table, champs)
+    doc = doc_id(rubrique)
+    cols = correspondance(doc, table, champs)
     deja = dates_connues(rubrique)
     aujourdhui = date.today().isoformat()
     lignes = []
-    for rec in api(f"tables/{table}/records")["records"]:
+    for rec in api(doc, f"tables/{table}/records")["records"]:
         f = rec["fields"]
         ligne = {cle: en_texte(cle, f.get(col)) for cle, col in cols.items()}
         premier = ligne.get(champs[0][0], "")
@@ -108,11 +115,12 @@ def synchroniser(rubrique, r):
 
 
 def main():
-    for var in ("GRIST_API_KEY", "GRIST_DOC_ID"):
-        if not os.environ.get(var):
-            # Pas encore branché : on s'arrête sans erreur pour éviter un email d'échec chaque heure.
-            print(f"Secret {var} manquant : voir le README, section « Brancher Grist ». Rien à faire.")
-            sys.exit(0)
+    manquants = [v for v in ["GRIST_API_KEY"] if not os.environ.get(v)]
+    manquants += [f"GRIST_DOC_ID (ou GRIST_DOC_ID_{k.upper()})" for k in RUBRIQUES if not doc_id(k)]
+    if manquants:
+        # Pas encore branché : on s'arrête sans erreur pour éviter un email d'échec chaque heure.
+        print(f"Secret(s) manquant(s) : {', '.join(manquants)}. Voir le README, « Brancher Grist ».")
+        sys.exit(0)
     print(f"Synchronisation depuis {SERVEUR}")
     avant = {k: (DATA / f"{k}.csv").read_bytes() if (DATA / f"{k}.csv").exists() else b"" for k in RUBRIQUES}
     for rubrique, r in RUBRIQUES.items():

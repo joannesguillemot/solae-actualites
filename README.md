@@ -48,6 +48,7 @@ Colle ensuite les trois liens dans `assets/config.js`, rubrique `formulaires`, p
 3. Dans GitHub, va dans **Settings → Secrets and variables → Actions → New repository secret** et crée :
    - `GRIST_API_KEY` avec la clé API,
    - `GRIST_DOC_ID` avec l'ID du document.
+   - Si tu as créé **un document par table**, crée plutôt trois secrets : `GRIST_DOC_ID_PROJETS`, `GRIST_DOC_ID_PUBLICATIONS` et `GRIST_DOC_ID_ARRIVANTS`, chacun avec l'ID du document correspondant.
 4. Va dans **Actions → Synchroniser avec Grist → Run workflow** pour faire un premier test. Le journal indique combien de lignes ont été récupérées dans chaque table.
 
 > La clé API donne accès à tes documents Grist. Ne la colle **que** dans les secrets GitHub, jamais dans un fichier du dépôt.

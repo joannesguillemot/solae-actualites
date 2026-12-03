@@ -30,6 +30,9 @@ jobs:
         env:
           GRIST_API_KEY: ${{ secrets.GRIST_API_KEY }}
           GRIST_DOC_ID: ${{ secrets.GRIST_DOC_ID }}
+          GRIST_DOC_ID_PROJETS: ${{ secrets.GRIST_DOC_ID_PROJETS }}
+          GRIST_DOC_ID_PUBLICATIONS: ${{ secrets.GRIST_DOC_ID_PUBLICATIONS }}
+          GRIST_DOC_ID_ARRIVANTS: ${{ secrets.GRIST_DOC_ID_ARRIVANTS }}
           GRIST_SERVER: ${{ vars.GRIST_SERVER }}
         run: python scripts/grist_sync.py
 
