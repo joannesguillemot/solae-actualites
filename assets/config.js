@@ -4,9 +4,9 @@ window.SOLAE_CONFIG = {
 
   // Liens des formulaires Grist (dans Grist : vue Formulaire → Publier → Copier le lien).
   formulaires: {
-    projet: "",       // ex. "https://grist.numerique.gouv.fr/o/docs/forms/xxxxxxxx/4"
-    publication: "",
-    arrivant: ""
+    projet: "https://grist.numerique.gouv.fr/o/docs/forms/pabS9NcPfkHEB3fyWcy6Lm/4",
+    publication: "https://grist.numerique.gouv.fr/o/docs/forms/7Qi8vDNMhWUivvTXqvCaCU/4",
+    arrivant: "https://grist.numerique.gouv.fr/o/docs/forms/wDGoXW1rgW5zwKPvLVZ6PA/4"
   },
 
   // Adresse affichée pour les questions ou corrections (facultatif).
