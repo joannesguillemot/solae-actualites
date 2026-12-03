@@ -1,66 +1,81 @@
 # Actualités de l'UMR SOLAE
 
-Site web (GitHub Pages) avec trois rubriques : **projets en montage**, **publications scientifiques** et **nouveaux arrivants**.
-Les membres proposent leurs contributions avec un formulaire, puis un·e modérateur·ice les valide.
-Chaque contribution validée apparaît sur le site et dans **`data/SOLAE_actualites.xlsx`** (un onglet par rubrique).
-Un bouton du site permet de télécharger ce fichier.
+Ce site web (GitHub Pages) a trois rubriques : **projets en montage**, **publications scientifiques** et **nouveaux arrivants**.
 
-## Mise en ligne (15 minutes, une seule fois)
+- **Contribuer ne demande aucun compte.** Les boutons « + » du site ouvrent des formulaires **Grist** (grist.numerique.gouv.fr, la plateforme de La Suite numérique).
+- **Toutes les heures**, une automatisation GitHub lit les réponses dans Grist. Elle met à jour le site et **`data/SOLAE_actualites.xlsx`**, qui contient un onglet par rubrique et se télécharge depuis le site.
+- **Grist est la source unique.** Une ligne corrigée ou supprimée dans Grist l'est aussi sur le site à la synchronisation suivante.
 
-1. **Créer le dépôt** sur GitHub, par exemple `solae-actualites`. Il doit être public pour GitHub Pages gratuit. Avec un compte d'organisation ou un compte Pro, il peut être privé. Déposez-y tout le contenu de ce dossier, y compris les dossiers cachés `.github/` et `.nojekyll`.
-   - Dans l'interface web : *Add file → Upload files*, puis glissez le contenu du dossier.
-   - En ligne de commande : `git init && git add . && git commit -m "Site SOLAE" && git remote add origin https://github.com/COMPTE/solae-actualites.git && git push -u origin main`
-2. **Activer le site** : *Settings → Pages → Build and deployment → Source : Deploy from a branch*, choisir la branche `main` et le dossier `/ (root)`.
-   Le site sera en ligne à l'adresse `https://COMPTE.github.io/solae-actualites/`.
-3. **Autoriser les automatisations** : *Settings → Actions → General → Workflow permissions*, cocher **Read and write permissions**.
-4. **Créer les labels** : *Actions → Installer les labels → Run workflow*.
-5. **Désigner les modérateur·ices** : *Settings → Collaborators*. Donnez-leur au moins le rôle **Triage**, qui leur permet d'ajouter des labels.
-6. **Supprimer les lignes `[Exemple]`** des trois fichiers `data/*.csv`. L'Excel sera reconstruit automatiquement.
-7. (Facultatif) Dans `assets/config.js`, indiquez une adresse email de modération pour les personnes qui n'ont pas de compte GitHub.
+```
+Formulaire Grist ──► Document Grist (privé) ──(toutes les heures)──► data/*.csv + Excel ──► site
+```
 
-## Fonctionnement au quotidien
+## Brancher Grist (une seule fois, environ 20 minutes)
 
-| Qui | Quoi |
+### 1. Créer le document Grist
+1. Connecte-toi sur https://grist.numerique.gouv.fr avec ton compte agent (ProConnect).
+2. Crée un document vide, par exemple « SOLAE actualités ».
+3. Importe les trois fichiers du dossier `grist/` de ce dépôt avec **Ajouter → Importer depuis un fichier** :
+   `Projets.csv`, `Publications.csv` et `Arrivants.csv`.
+   Les tables doivent s'appeler exactement **Projets**, **Publications** et **Arrivants**. Renomme-les si besoin.
+4. Supprime la ligne « [Exemple] » de chaque table. Elle sert seulement à créer les colonnes.
+
+### 2. Régler les colonnes (recommandé)
+Pour chaque colonne ci-dessous, ouvre le panneau de droite, choisis **Type de colonne** et ajoute les options listées.
+
+| Table | Colonne | Type | Options |
+|---|---|---|---|
+| Projets | Financeur | Choix | ANR · Europe (Horizon Europe, LIFE...) · PEPR / France 2030 · Région · Ministère / Agence (OFB, ADEME...) · Fondation / Privé · Interne INRAE · Autre |
+| Projets | Statut | Choix | En montage · Déposé · Accepté · Refusé |
+| Projets | Date limite de dépôt | Date | |
+| Publications | Type | Choix | Article · Preprint · Chapitre d'ouvrage · Ouvrage · Rapport / Expertise · Data paper / Jeu de données · Article de vulgarisation · Autre |
+| Arrivants | Statut | Choix | Chercheur·se / Enseignant·e-chercheur·se · Ingénieur·e / Technicien·ne · Post-doctorant·e · Doctorant·e · CDD · Stagiaire · Chercheur·se invité·e · Autre |
+| Arrivants | Date d'arrivée, Date de fin | Date | |
+
+Tu peux raccourcir les libellés des colonnes, par exemple enlever « (AAAA-MM-JJ) ». La synchronisation retrouve les colonnes par leur libellé, sans tenir compte des parenthèses, des accents ni de la casse.
+
+### 3. Créer et publier les trois formulaires
+Pour chaque table :
+1. **Ajouter une vue → Formulaire**, en choisissant la table.
+2. Range les champs dans l'ordre voulu et coche **Obligatoire** pour les champs importants (titre, porteur, contact…).
+3. Clique sur **Publier**, puis **Copier le lien**.
+
+Colle ensuite les trois liens dans `assets/config.js`, rubrique `formulaires`, puis enregistre le fichier (« Commit changes »).
+
+### 4. Relier GitHub à Grist
+1. Dans Grist, ouvre **ton profil → Paramètres du profil → Clé API → Créer** et copie la clé.
+2. Dans Grist, ouvre **Paramètres du document** et copie l'**ID du document**.
+3. Dans GitHub, va dans **Settings → Secrets and variables → Actions → New repository secret** et crée :
+   - `GRIST_API_KEY` avec la clé API,
+   - `GRIST_DOC_ID` avec l'ID du document.
+4. Va dans **Actions → Synchroniser avec Grist → Run workflow** pour faire un premier test. Le journal indique combien de lignes ont été récupérées dans chaque table.
+
+> La clé API donne accès à tes documents Grist. Ne la colle **que** dans les secrets GitHub, jamais dans un fichier du dépôt.
+
+## Au quotidien
+
+| Besoin | Où le faire |
 |---|---|
-| Un membre de l'unité | Clique sur « + Signaler un projet », « + Signaler une publication » ou « + Présenter un·e arrivant·e », puis remplit le formulaire. Un compte GitHub gratuit suffit. |
-| Le ou la modérateur·ice | Ouvre l'onglet **Issues**, relit la contribution (et la corrige si besoin avec *Edit*), puis ajoute le label **`validé`**. |
-| L'automatisation | Ajoute la contribution au CSV, reconstruit l'Excel, met le site à jour (environ 1 minute) et ferme l'issue avec un message de remerciement. |
+| Contribuer | Bouton « + » sur le site → formulaire Grist, sans compte |
+| Corriger ou supprimer une entrée | Directement dans le document Grist. La modification apparaît sur le site dans l'heure. |
+| Mettre à jour tout de suite | GitHub → Actions → Synchroniser avec Grist → Run workflow |
+| Récupérer toutes les données | Bouton « Excel » du site, ou export depuis Grist |
 
-**Corriger ou supprimer une entrée** : modifiez directement le fichier `data/projets.csv`, `data/publications.csv` ou `data/arrivants.csv` sur GitHub (icône crayon). L'Excel sera reconstruit automatiquement.
+Les contributions sont **publiées sans relecture**. Si une réponse indésirable arrive, supprime-la dans Grist.
 
-**Ajouter des données en masse** : collez les lignes dans les CSV en respectant l'ordre des colonnes.
+## Bon à savoir
 
-## Où sont les données ?
-
-| Fichier | Contenu |
-|---|---|
-| `data/SOLAE_actualites.xlsx` | Tout le contenu du site, avec un onglet par rubrique, des filtres et des liens DOI cliquables |
-| `data/projets.csv`, `data/publications.csv`, `data/arrivants.csv` | Les données sources, qu'on peut aussi ouvrir dans Excel |
-
-L'Excel est téléchargeable à l'adresse `https://COMPTE.github.io/solae-actualites/data/SOLAE_actualites.xlsx`.
-
-## Modifier les champs
-
-Tous les champs sont définis dans `scripts/schema.py` (libellés, listes déroulantes, champs obligatoires). Pour en ajouter un :
-
-1. Ajoutez-le dans `scripts/schema.py`.
-2. Ajoutez la colonne correspondante en en-tête du CSV.
-3. Lancez `python scripts/generate_templates.py` pour régénérer les formulaires.
-4. Si vous voulez l'afficher sur le site, ajoutez-le dans la fonction `carte` correspondante de `assets/app.js`.
+- GitHub met en pause les automatisations programmées d'un dépôt public sans activité depuis 60 jours, et prévient par email. Pour les relancer, il suffit d'ouvrir **Actions → Synchroniser avec Grist → Enable workflow**.
+- Le site et l'Excel sont **publics**. Le document Grist reste privé : seuls les formulaires sont ouverts. Ne demande donc dans les formulaires que des informations que les personnes acceptent de rendre publiques.
+- Pour un autre serveur Grist que grist.numerique.gouv.fr, crée une variable de dépôt `GRIST_SERVER` (Settings → Secrets and variables → Actions → Variables).
 
 ## Structure
 
 ```
 index.html, projets.html, publications.html, arrivants.html   pages du site
-assets/          style.css, app.js (affichage, recherche, filtres), config.js
-data/            CSV sources + Excel généré
-scripts/         schema.py, build_excel.py, issue_to_csv.py, generate_templates.py
-.github/ISSUE_TEMPLATE/   formulaires de contribution
-.github/workflows/        publier.yml (validation → CSV + Excel), excel.yml, installer.yml
+assets/          style.css, app.js (affichage, recherche, filtres), config.js (liens des formulaires)
+data/            CSV générés depuis Grist + Excel
+grist/           modèles à importer dans Grist (création des tables)
+scripts/         schema.py (champs), grist_sync.py (synchronisation), build_excel.py
+.github/workflows/synchroniser.yml   synchronisation horaire
 ```
-
-## Confidentialité
-
-Sur un dépôt public, tout ce qui est publié est visible par tout le monde : le site, les CSV, l'Excel et les issues.
-Ne collectez que des informations que les personnes acceptent de rendre publiques. Pour les nouveaux arrivants, le bureau et l'email sont facultatifs.
-Les projets en montage peuvent être sensibles vis-à-vis des concurrents. Pour un usage interne, utilisez un dépôt privé avec GitHub Pages en accès restreint, ce qui nécessite une organisation GitHub Enterprise. Une autre option est de limiter le contenu public à l'acronyme, au financeur et au statut.

@@ -1,0 +1,41 @@
+# Toutes les heures : récupère les réponses des formulaires Grist,
+# met à jour les CSV et l'Excel, puis le site se republie tout seul.
+name: Synchroniser avec Grist
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: synchro-grist
+  cancel-in-progress: false
+
+jobs:
+  synchro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install openpyxl
+
+      - name: Récupérer les données Grist
+        env:
+          GRIST_API_KEY: ${{ secrets.GRIST_API_KEY }}
+          GRIST_DOC_ID: ${{ secrets.GRIST_DOC_ID }}
+          GRIST_SERVER: ${{ vars.GRIST_SERVER }}
+        run: python scripts/grist_sync.py
+
+      - name: Enregistrer si quelque chose a changé
+        run: |
+          git config user.name "solae-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || (git commit -m "Synchronisation Grist" && git push)

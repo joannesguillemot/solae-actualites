@@ -1,7 +1,14 @@
-// Réglages du site. Le dépôt est détecté tout seul sur une adresse *.github.io ;
-// renseignez-le ici seulement si le site est servi ailleurs (nom de domaine propre).
+// Réglages du site.
 window.SOLAE_CONFIG = {
-  depot: "",            // ex. "mon-compte/solae-actualites"
   nomUnite: "UMR SOLAE",
-  contactModeration: "" // ex. "communication-solae@inrae.fr" (pour qui n'a pas de compte GitHub)
+
+  // Liens des formulaires Grist (dans Grist : vue Formulaire → Publier → Copier le lien).
+  formulaires: {
+    projet: "",       // ex. "https://grist.numerique.gouv.fr/o/docs/forms/xxxxxxxx/4"
+    publication: "",
+    arrivant: ""
+  },
+
+  // Adresse affichée pour les questions ou corrections (facultatif).
+  contactModeration: ""
 };

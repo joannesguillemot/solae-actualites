@@ -2,20 +2,10 @@
   "use strict";
   var CONF = window.SOLAE_CONFIG || {};
 
-  // ---------- Dépôt GitHub (pour les liens « Contribuer ») ----------
-  function depot() {
-    if (CONF.depot) return CONF.depot;
-    var h = location.hostname;
-    if (h.endsWith(".github.io")) {
-      var owner = h.replace(".github.io", "");
-      var repo = location.pathname.split("/").filter(Boolean)[0];
-      return repo && !repo.endsWith(".html") ? owner + "/" + repo : owner + "/" + h;
-    }
-    return "";
-  }
+  // ---------- Liens « Contribuer » : formulaires Grist (sans compte) ----------
   function lienFormulaire(label) {
-    var d = depot();
-    return d ? "https://github.com/" + d + "/issues/new?template=" + label + ".yml" : "";
+    var f = CONF.formulaires || {};
+    return /^https?:\/\//.test(f[label] || "") ? f[label] : "";
   }
 
   // ---------- CSV ----------
@@ -184,7 +174,7 @@
       else a.removeAttribute("href");
     });
     document.querySelectorAll("[data-contact-moderation]").forEach(function (el) {
-      if (CONF.contactModeration) el.innerHTML = 'Pas de compte GitHub ? Écrivez à ' + mail(CONF.contactModeration) + '.';
+      if (CONF.contactModeration) el.innerHTML = 'Une question, une correction ? Écrivez à ' + mail(CONF.contactModeration) + '.';
     });
     var page = location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll("nav a").forEach(function (a) {

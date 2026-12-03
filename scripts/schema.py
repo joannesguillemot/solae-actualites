@@ -1,8 +1,8 @@
 """Description unique des trois rubriques du site SOLAE.
 
-Ce fichier est la référence : colonnes des CSV, onglets de l'Excel et champs
-des formulaires GitHub (`.github/ISSUE_TEMPLATE/`). Après une modification,
-lancez `python scripts/generate_templates.py` pour régénérer les formulaires.
+Ce fichier est la référence : colonnes des CSV, onglets de l'Excel, et
+correspondance avec les colonnes des tables Grist (par libellé ou par identifiant).
+Les options des listes déroulantes servent à configurer les colonnes « Choix » dans Grist.
 """
 
 # Chaque champ : (clé CSV, libellé affiché, type, obligatoire, options)
@@ -11,6 +11,7 @@ lancez `python scripts/generate_templates.py` pour régénérer les formulaires.
 RUBRIQUES = {
     "projets": {
         "label": "projet",
+        "table_grist": "Projets",
         "onglet": "Projets en montage",
         "titre_formulaire": "Nouveau projet en montage",
         "description": "Signaler un projet en cours de montage ou déposé (ANR, Europe, région...).",
@@ -35,6 +36,7 @@ RUBRIQUES = {
     },
     "publications": {
         "label": "publication",
+        "table_grist": "Publications",
         "onglet": "Publications",
         "titre_formulaire": "Nouvelle publication",
         "description": "Signaler une publication scientifique (article, ouvrage, rapport...).",
@@ -55,6 +57,7 @@ RUBRIQUES = {
     },
     "arrivants": {
         "label": "arrivant",
+        "table_grist": "Arrivants",
         "onglet": "Nouveaux arrivants",
         "titre_formulaire": "Nouvel·le arrivant·e",
         "description": "Présenter une personne qui rejoint l'UMR (titulaire, CDD, doctorant·e, stagiaire...).",
