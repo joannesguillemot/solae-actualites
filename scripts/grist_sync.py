@@ -110,7 +110,9 @@ def synchroniser(rubrique, r):
 def main():
     for var in ("GRIST_API_KEY", "GRIST_DOC_ID"):
         if not os.environ.get(var):
-            sys.exit(f"Secret {var} manquant : voir le README, section « Brancher Grist ».")
+            # Pas encore branché : on s'arrête sans erreur pour éviter un email d'échec chaque heure.
+            print(f"Secret {var} manquant : voir le README, section « Brancher Grist ». Rien à faire.")
+            sys.exit(0)
     print(f"Synchronisation depuis {SERVEUR}")
     avant = {k: (DATA / f"{k}.csv").read_bytes() if (DATA / f"{k}.csv").exists() else b"" for k in RUBRIQUES}
     for rubrique, r in RUBRIQUES.items():
