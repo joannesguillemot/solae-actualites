@@ -16,6 +16,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -60,6 +61,30 @@ def en_texte(cle, valeur):
     return " ".join(str(valeur).split())
 
 
+_TABLES = {}
+
+
+def trouver_table(doc, nom):
+    """Retrouve la table même si Grist l'a nommée un peu autrement (Projets_csv, projets…)."""
+    if doc not in _TABLES:
+        try:
+            _TABLES[doc] = [t["id"] for t in api(doc, "tables")["tables"]]
+        except urllib.error.HTTPError as e:
+            sys.exit(f"ERREUR : document Grist inaccessible (HTTP {e.code}). Vérifie le secret "
+                     f"GRIST_DOC_ID (« ID du document ») et que la clé API appartient à un compte "
+                     f"qui a accès à ce document.")
+        print(f"  Tables trouvées dans le document : {', '.join(_TABLES[doc])}")
+    tables = _TABLES[doc]
+    for t in tables:
+        if norm(t) == norm(nom):
+            return t
+    for t in tables:
+        if norm(t).startswith(norm(nom)):
+            return t
+    sys.exit(f"ERREUR : table « {nom} » introuvable. Tables présentes : {', '.join(tables)}. "
+             f"Renomme la table dans Grist.")
+
+
 def correspondance(doc, table, champs):
     """Associe chaque champ du schéma à une colonne Grist, par libellé ou par identifiant."""
     cols = api(doc, f"tables/{table}/columns")["columns"]
@@ -92,6 +117,7 @@ def synchroniser(rubrique, r):
     table = r["table_grist"]
     champs = r["champs"]
     doc = doc_id(rubrique)
+    table = trouver_table(doc, table)
     cols = correspondance(doc, table, champs)
     deja = dates_connues(rubrique)
     aujourdhui = date.today().isoformat()
